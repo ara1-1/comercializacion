@@ -81,10 +81,12 @@
   <div class="container">
 
     <!-- TEXTO ORIGINAL SIN MODIFICAR NI AGREGAR NADA -->
-    <p>Claro, vamos a armar una explicación más completa, con <strong>fechas</strong>, <strong>etapas claras</strong>, y esa idea clave que mencionás:<br>
-    👉 <strong>al principio el consumidor iba al productor</strong>, y con el tiempo <strong>el productor empezó a ir hacia el consumidor</strong>.</p>
 
     <hr>
+<div style="text-align: center; margin-top: 20px;">
+  <img src="escudo.jpg" alt="Escudo" style="max-width: 150px; width: 100%; height: auto;">
+  <p style="font-size: 14px; color: #555;">Escudo institucional</p>
+</div>
 
     <h1>🛍️ <strong>Evolución de la comercialización: antes, durante y después</strong></h1>
 
@@ -354,9 +356,72 @@
         </div>
       </div>
 
-      <p class="note">Sugerencia para el docente: pueden corregir las respuestas en grupo y relacionar cada pregunta con la etapa histórica correspondiente.</p>
-    </div>
+<script>
+function corregirCuestionario() {
+  let respuestasCorrectas = {
+    q1: 2,
+    q2: 2,
+    q3: 2,
+    q4: 2,
+    q5: 2,
+    q6: 2,
+    q7: 2,
+    q8: 1,
+    q9: 1,
+    q10: 2,
+    q11: 2,
+    q12: 2
+  };
 
+  let puntaje = 0;
+
+  for (let pregunta in respuestasCorrectas) {
+    let seleccionada = document.querySelector(`input[name="${pregunta}"]:checked`);
+    if (seleccionada && seleccionada.parentElement.textContent.trim().startsWith(
+      document.querySelectorAll(`input[name="${pregunta}"]`)[respuestasCorrectas[pregunta]-1].parentElement.textContent.trim()
+    )) {
+      puntaje++;
+    }
+  }
+
+  document.getElementById("resultado").innerHTML =
+    "Puntaje obtenido: " + puntaje + " / 12";
+}
+
+function mostrarRespuestas() {
+  document.getElementById("respuestas-correctas").style.display = "block";
+}
+
+function ocultarRespuestas() {
+  document.getElementById("respuestas-correctas").style.display = "none";
+}
+</script>
+
+<div style="margin-top: 20px; padding: 15px; background: #f7f7f7; border-radius: 8px;">
+  <button onclick="corregirCuestionario()" style="padding: 10px 15px; font-size: 16px;">Corregir cuestionario</button>
+  <p id="resultado" style="font-weight: bold; margin-top: 10px;"></p>
+
+  <button onclick="mostrarRespuestas()" style="padding: 8px 12px; margin-top: 10px;">Mostrar respuestas correctas</button>
+  <button onclick="ocultarRespuestas()" style="padding: 8px 12px; margin-left: 10px;">Ocultar respuestas</button>
+
+  <div id="respuestas-correctas" style="display: none; margin-top: 15px; background: #eef2ff; padding: 10px; border-radius: 6px;">
+    <h3>Respuestas correctas</h3>
+    <ul>
+      <li>1. Predominaba la autosuficiencia y el trueque.</li>
+      <li>2. Surgen oficios especializados y excedentes.</li>
+      <li>3. El consumidor iba al productor.</li>
+      <li>4. Facilitó el intercambio y permitió fijar precios.</li>
+      <li>5. Intermediaban y conectaban regiones.</li>
+      <li>6. Producción masiva y mercados amplios.</li>
+      <li>7. El productor empieza a ir hacia el consumidor.</li>
+      <li>8. Radio, prensa y televisión.</li>
+      <li>9. Producto, Precio, Plaza y Promoción.</li>
+      <li>10. Marketing digital y personalización basada en datos.</li>
+      <li>11. Consumidor empoderado.</li>
+      <li>12. El productor va activamente al consumidor.</li>
+    </ul>
   </div>
+</div>
+
 </body>
 </html>
